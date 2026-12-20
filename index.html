@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dileep Choudhary</title>
+  <meta name="description" content="Dileep Choudhary — Published AI Researcher and Full Stack Developer seeking international research internships in AI, NLP, and intelligent systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #212121;
+      --muted: #555555;
+      --blue: #23698A;
+      --blue-hover: #174B63;
+      --red-news: #C62828;
+      --border: #D9D9D9;
+      --sidebar-bg: #212121;
+      --sidebar-text: #D6D6D6;
+      --sidebar-active: #4CA3C9;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--blue-hover);
+    }
+
+    /* Top Bar — Flat, sharp, minimal */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-btn:hover {
+      background: #f5f5f5;
+      border-color: #999999;
+    }
+
+    .topbar-brand {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .topbar-brand:hover {
+      text-decoration: underline;
+    }
+
+    /* Sharp top-right Universe switcher */
+    .universe-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      background: #212121;
+      color: #ffffff;
+      border: 1px solid #212121;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+
+    .universe-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Collapsible Dark Charcoal Sidebar (Exact screenshot style) */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 49;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 248px;
+      max-width: 82vw;
+      height: 100vh;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 0 24px;
+      border-right: 1px solid #333333;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px 16px;
+      border-bottom: 1px solid #333333;
+    }
+
+    .sidebar-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .sidebar-close {
+      background: transparent;
+      border: 1px solid #444444;
+      color: #d6d6d6;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sidebar-close:hover {
+      background: #333333;
+      color: #ffffff;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 10px 22px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 14px;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar-nav a:hover {
+      background: #2c2c2c;
+      color: #ffffff;
+    }
+
+    .sidebar-nav a.active {
+      color: var(--sidebar-active);
+      border-left-color: var(--sidebar-active);
+      background: #282828;
+      font-weight: 500;
+    }
+
+    .sidebar-foot {
+      padding: 16px 22px 0;
+      border-top: 1px solid #333333;
+    }
+
+    .print-btn {
+      width: 100%;
+      padding: 8px 12px;
+      background: transparent;
+      border: 1px solid #555555;
+      color: #e5e5e5;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .print-btn:hover {
+      background: #333333;
+      border-color: #888888;
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+    }
+
+    section {
+      scroll-margin-top: 72px;
+      padding-bottom: 36px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #E6E6E6;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 12px;
+    }
+
+    /* Academic Headings (Exact screenshot blue hierarchy) */
+    .site-name {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--blue);
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+
+    .site-role {
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--blue);
+      margin: 0 0 28px;
+      line-height: 1.35;
+    }
+
+    .section-heading {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--blue);
+      margin: 0 0 16px;
+      line-height: 1.3;
+    }
+
+    .sub-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 8px;
+    }
+
+    /* Bio Grid: Left Sharp Photo Box + Right Text (Exact screenshot layout) */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .photo-box {
+      width: 230px;
+      height: 270px;
+      border: 1px solid var(--border);
+      background: #212121;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-box img.visible {
+      display: block;
+    }
+
+    .monogram-letters {
+      font-size: 46px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #ffffff;
+    }
+
+    .monogram-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      font-family: 'Roboto Mono', monospace;
+      color: #B0C4CE;
+      letter-spacing: 1px;
+    }
+
+    .photo-upload-label {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--blue);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .bio-text p {
+      margin: 0 0 14px;
+    }
+
+    /* Red "News!" heading like screenshot */
+    .news-heading {
+      color: var(--red-news);
+      font-size: 15px;
+      font-weight: 500;
+      margin: 20px 0 8px;
+    }
+
+    /* Square bullets like screenshot */
+    ul.square-list {
+      margin: 0;
+      padding-left: 20px;
+      list-style-type: square;
+    }
+
+    ul.square-list li {
+      margin-bottom: 10px;
+    }
+
+    ul.square-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Sharp bordered boxes for Publication & Projects */
+    .sharp-box {
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      font-family: 'Roboto Mono', monospace;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #ECECEC;
+      font-size: 13px;
+    }
+
+    .sharp-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      background: #ffffff;
+      cursor: pointer;
+      font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    .sharp-link-btn:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .sharp-link-btn.secondary {
+      border-color: #444444;
+      color: #212121;
+    }
+
+    .sharp-link-btn.secondary:hover {
+      background: #212121;
+      color: #ffffff;
+    }
+
+    /* BibTeX box */
+    .bibtex-box {
+      display: none;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      background: #F9F9F9;
+      padding: 12px 14px;
+    }
+
+    .bibtex-box.open {
+      display: block;
+    }
+
+    .bibtex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-family: 'Roboto Mono', monospace;
+      color: var(--muted);
+    }
+
+    .bibtex-pre {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+      color: #212121;
+    }
+
+    /* Experience entries */
+    .exp-item {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #EFEFEF;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .exp-loc {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .exp-role {
+      font-size: 14px;
+      color: var(--blue);
+      margin: 0 0 10px;
+    }
+
+    /* Skills table-like list */
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills-list li {
+      padding: 7px 0;
+      border-bottom: 1px solid #F0F0F0;
+      font-size: 14px;
+    }
+
+    .skills-list li:last-child {
+      border-bottom: none;
+    }
+
+    .skill-cat {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Contact icon row — sharp square boxes, zero bulky text */
+    .contact-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-box:hover {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Preview modal for Canvas single-file mode */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 2px solid #212121;
+      padding: 22px 24px;
+      color: var(--text);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--blue);
+      margin: 0 0 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: #212121;
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .photo-box {
+        width: 190px;
+        height: 220px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 28px 18px 48px;
+      }
+      .site-role {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+      .topbar, .sidebar, .sidebar-backdrop, .modal-overlay, .toast, .no-print {
+        display: none !important;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar: Sharp 3-Line Menu Toggle (Left) + Sharp 3D Universe Mode Switcher (Right) -->
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="sidebar-toggle-btn" type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-drawer">
+        <i data-lucide="menu" style="width:18px;height:18px;"></i>
+      </button>
+      <a href="#main" class="topbar-brand">Dileep Choudhary</a>
+    </div>
+
+    <!-- UNIVERSE_LINK_START -->
+    <a id="universe-badge-btn" href="./universe/" class="universe-btn" title="Open futuristic 3D Universe portfolio">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-24 12 12)"></ellipse>
+      </svg>
+      <span>3D Universe ↗</span>
+    </a>
+    <!-- UNIVERSE_LINK_END -->
+  </header>
+
+  <!-- Collapsible Dark Sidebar (Matches Screenshot Left Panel) -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop no-print"></div>
+  <aside id="sidebar-drawer" class="sidebar no-print" aria-label="Site navigation">
+    <div>
+      <div class="sidebar-head">
+        <p class="sidebar-title">Dileep Choudhary</p>
+        <button id="sidebar-close-btn" type="button" class="sidebar-close" aria-label="Close menu">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#main" class="sidebar-nav-link active">Main</a></li>
+        <li><a href="#research" class="sidebar-nav-link">Research</a></li>
+        <li><a href="#projects" class="sidebar-nav-link">Projects</a></li>
+        <li><a href="#experience" class="sidebar-nav-link">Experience</a></li>
+        <li><a href="#awards" class="sidebar-nav-link">Awards &amp; Skills</a></li>
+        <li><a href="#contact" class="sidebar-nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-foot">
+      <button id="print-cv-sidebar" type="button" class="print-btn">
+        <i data-lucide="printer" style="width:14px;height:14px;"></i>
+        <span>Print / Save CV</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Document Flow -->
+  <main class="container">
+
+    <!-- MAIN / BIO SECTION -->
+    <section id="main">
+      <h1 class="site-name">Dileep Choudhary</h1>
+      <h2 class="site-role">AI Researcher and Full Stack Developer</h2>
+
+      <div class="bio-grid">
+        <div>
+          <!-- Replace this div with <img src="..." class="photo-box" /> when adding your permanent photo -->
+          <div class="photo-box">
+            <img id="avatar-preview-img" src="" alt="Dileep Choudhary" />
+            <div id="avatar-monogram" style="text-align:center;">
+              <div class="monogram-letters">DC</div>
+              <div class="monogram-sub">AI · NLP · RAG</div>
+            </div>
+          </div>
+          <label for="photo-upload" class="photo-upload-label no-print">
+            Preview your photo
+            <input id="photo-upload" type="file" accept="image/*" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="bio-text">
+          <p>
+            Hi! I am Dileep Choudhary, a published AI researcher and Full Stack Developer based in Bengaluru, India.
+            I am currently seeking international research internship opportunities in AI, NLP, and intelligent systems.
+          </p>
+          <p>
+            I work in the area of <em>Retrieval-Augmented Generation (RAG)</em>, hybrid dense-keyword retrieval, knowledge graphs, and applied NLP.
+            My study on hybrid dense-sparse retrieval over the Transformer architecture paper is published on
+            <a href="https://doi.org/10.5281/zenodo.22657211" target="_blank" rel="noopener noreferrer">Zenodo (DOI: 10.5281/zenodo.22657211)</a>.
+          </p>
+          <p>
+            Alongside research, I collaborate internationally as Lead Developer at
+            <a href="https://naviguide.fr" target="_blank" rel="noopener noreferrer">Naviguide (Berry-Mappemonde, France)</a>
+            and as a Research &amp; Development Intern at
+            <a href="https://pagelaunch.ai" target="_blank" rel="noopener noreferrer">Page Launch</a> (Vancouver, BC).
+            I also founded <a href="https://expressyourthoughts.live" target="_blank" rel="noopener noreferrer">Express Your Thoughts</a>.
+          </p>
+
+          <div class="news-heading">News!</div>
+          <ul class="square-list">
+            <li>
+              In April 2026, I joined <a href="https://pagelaunch.ai" target="_blank" rel="noopener noreferrer">Page Launch</a> (Vancouver, BC · Remote) as a Research &amp; Development Intern working on AI-discoverability frameworks for ChatGPT, Gemini, and Perplexity.
+            </li>
+            <li>
+              In March 2026, I transitioned to Lead Developer at <a href="https://naviguide.fr" target="_blank" rel="noopener noreferrer">Naviguide</a> for a 24-month trans-Pacific scientific expedition platform hosted on <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer">OVH Cloud</a>.
+            </li>
+            <li>
+              Placed 5th at <a href="https://actinspace.org" target="_blank" rel="noopener noreferrer">ACT IN SPACE 2026 New Caledonia</a> and named Top 10 Finalist at the <a href="https://lablab.ai" target="_blank" rel="noopener noreferrer">lablab.ai Complete.dev AI Agents Global Hackathon</a>.
+            </li>
+            <li>
+              Selected as a <a href="https://mvp.microsoft.com/studentambassadors" target="_blank" rel="noopener noreferrer">Microsoft Student Ambassador</a> (2025 – Present).
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH & PUBLICATIONS -->
+    <section id="research">
+      <h2 class="section-heading">Research &amp; Publications</h2>
+      <div class="sharp-box">
+        <ul class="square-list">
+          <li>
+            <em>Retrieval-Augmented Generation for Question Answering over a Research Paper: A Hybrid Dense-Keyword Retrieval Study on the Transformer Architecture Paper</em>,
+            <strong>Dileep Choudhary</strong>, Published on <a href="https://doi.org/10.5281/zenodo.22657211" target="_blank" rel="noopener noreferrer">Zenodo</a>.
+            DOI: <a href="https://doi.org/10.5281/zenodo.22657211" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.22657211</a>
+            | ORCID: <a href="https://orcid.org/0009-0000-4563-0506" target="_blank" rel="noopener noreferrer">0009-0000-4563-0506</a>.
+            <div style="margin-top:8px;color:#444444;font-size:14px;">
+              Investigated hybrid dense-keyword retrieval strategies using RAG pipelines for domain-specific question answering. Evaluated retrieval accuracy, answer faithfulness, and context relevance across dense (DPR), sparse (BM25), and hybrid configurations.
+            </div>
+          </li>
+        </ul>
+
+        <div class="no-print" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://doi.org/10.5281/zenodo.22657211" target="_blank" rel="noopener noreferrer" class="sharp-link-btn">Read Paper (DOI) ↗</a>
+          <button id="toggle-bibtex-btn" type="button" class="sharp-link-btn secondary">Cite (BibTeX)</button>
+        </div>
+
+        <div id="bibtex-panel" class="bibtex-box">
+          <div class="bibtex-header">
+            <span>BIBTEX</span>
+            <button id="copy-bibtex-btn" type="button" class="sharp-link-btn" style="padding:3px 8px;font-size:12px;">Copy</button>
+          </div>
+          <pre id="bibtex-code" class="bibtex-pre">@misc{choudhary_rag_hybrid_retrieval,
+  author       = {Choudhary, Dileep},
+  title        = {Retrieval-Augmented Generation for Question Answering over a Research Paper: A Hybrid Dense-Keyword Retrieval Study on the Transformer Architecture Paper},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.22657211},
+  url          = {https://doi.org/10.5281/zenodo.22657211}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (Showcase only — edit the PROJECTS array in <script> to add/update) -->
+    <section id="projects">
+      <h2 class="section-heading">Projects</h2>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- RESEARCH & INTERNATIONAL EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-heading">Research &amp; International Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <h3 class="exp-org">
+            <a href="https://naviguide.fr" target="_blank" rel="noopener noreferrer">Naviguide (Berry-Mappemonde, France)</a>
+          </h3>
+          <span class="exp-loc">New Caledonia (Remote)</span>
+        </div>
+        <p class="exp-role">Lead Developer (Mar 2026 – Present) | Intern (Nov 2025 – Mar 2026)</p>
+        <ul class="square-list">
+          <li>Led technical development of an AI-assisted maritime navigation platform integrating real-time ocean data, storm prediction, and optimal waypoint algorithms for a 24-month trans-Pacific scientific expedition.</li>
+          <li>Architected and deployed full web infrastructure on <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer">OVH Cloud</a> servers supporting live mid-Pacific sailboat tracking across all French overseas territories.</li>
+          <li>Contributed to international hackathon recognition: Top 10 Finalist at <a href="https://lablab.ai" target="_blank" rel="noopener noreferrer">lablab.ai Complete.dev AI Agents Hackathon</a> and 5th Place at <a href="https://actinspace.org" target="_blank" rel="noopener noreferrer">ACT IN SPACE 2026 New Caledonia</a>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <h3 class="exp-org">
+            <a href="https://pagelaunch.ai" target="_blank" rel="noopener noreferrer">Page Launch</a>
+          </h3>
+          <span class="exp-loc">Vancouver, BC (Remote)</span>
+        </div>
+        <p class="exp-role">Research &amp; Development Intern (April 2026 – Present)</p>
+        <ul class="square-list">
+          <li>Researched and implemented AI-discoverability frameworks enabling client websites to surface in ChatGPT, Gemini, and Perplexity AI-generated overviews alongside traditional search.</li>
+          <li>Delivered data-driven web solutions for professionals and small businesses, improving measurable online visibility and inbound conversion rates.</li>
+          <li>Collaborated in a cross-border remote team across Canada and India, developing communication and technical documentation skills essential for international research environments.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <h3 class="exp-org">
+            <a href="https://expressyourthoughts.live" target="_blank" rel="noopener noreferrer">Express Your Thoughts</a>
+          </h3>
+          <span class="exp-loc">Bengaluru, India</span>
+        </div>
+        <p class="exp-role">Founder &amp; CEO (September 2025 – Present)</p>
+        <ul class="square-list">
+          <li>Conceived and built a full-stack knowledge-sharing platform (<a href="https://expressyourthoughts.live" target="_blank" rel="noopener noreferrer">expressyourthoughts.live</a>) using <a href="https://firebase.google.com" target="_blank" rel="noopener noreferrer">Firebase</a> and Cloud Firestore, aggregating 100+ global research, hackathon, and innovation opportunities.</li>
+          <li>Applied AI-discoverability techniques to surface relevant international programs for users, demonstrating practical expertise in applied AI and information retrieval.</li>
+          <li>Managed complete product lifecycle from architecture to deployment within 3 months, independently leading engineering, design, and growth strategy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AWARDS & TECHNICAL SKILLS -->
+    <section id="awards">
+      <h2 class="section-heading">Awards &amp; Recognition</h2>
+      <ul class="square-list" style="margin-bottom:28px;">
+        <li><strong>AIVENTRA Hackathon Winner</strong> — Chennai (AI &amp; Innovation Track)</li>
+        <li><strong>Top 10 Finalist</strong> — <a href="https://lablab.ai" target="_blank" rel="noopener noreferrer">lablab.ai Complete.dev AI Agents Global Hackathon</a></li>
+        <li><strong>5th Place</strong> — <a href="https://actinspace.org" target="_blank" rel="noopener noreferrer">ACT IN SPACE 2026 New Caledonia</a> (International Space &amp; Technology)</li>
+        <li><strong><a href="https://mvp.microsoft.com/studentambassadors" target="_blank" rel="noopener noreferrer">Microsoft Student Ambassador</a></strong> — 2025 to Present</li>
+        <li><strong>Science Day Project Winner</strong> — National Science Day Competition</li>
+      </ul>
+
+      <h2 class="section-heading">Technical Skills</h2>
+      <ul class="skills-list">
+        <li><span class="skill-cat">AI &amp; Research:</span> Retrieval-Augmented Generation (RAG), Knowledge Graphs, NLP, Generative AI, Predictive Analytics</li>
+        <li><span class="skill-cat">Programming Languages:</span> Python, C, JavaScript</li>
+        <li><span class="skill-cat">Web &amp; App Development:</span> HTML5, CSS3, React.js, Node.js, Django, Android Studio</li>
+        <li><span class="skill-cat">Databases:</span> MongoDB, Firebase Cloud Firestore</li>
+        <li><span class="skill-cat">Cloud &amp; DevOps:</span> Firebase, OVH Cloud, Docker, Git, Linux/Ubuntu</li>
+        <li><span class="skill-cat">Other:</span> REST APIs, AI-discoverability Optimization, Technical Writing, Project Management</li>
+      </ul>
+
+      <h3 class="sub-heading" style="margin-top:24px;">Certifications</h3>
+      <p style="margin:0;font-size:14px;color:#333333;">
+        Fundamentals of Predictive Project Management (PMI) · GenAI Powered Data Analytics (Tata) · Cybersecurity Analyst Simulation (Tata) · AIVENTRA AI Certification · Complete AI Hackathon Certificate · Ocean Sessions – Water Pollution
+      </p>
+    </section>
+
+
+
+    <!-- CONTACT (Clean clickable platform icons only) -->
+    <section id="contact">
+      <h2 class="section-heading">Contact</h2>
+      <p style="margin:0;font-size:14px;color:#444444;">
+        Bengaluru, India · Open to international research internships and collaborations.
+      </p>
+
+      <div class="contact-icons">
+        <a href="mailto:dileepchoudhary1008@gmail.com" class="icon-box" title="Email: dileepchoudhary1008@gmail.com" aria-label="Email">
+          <i data-lucide="mail" style="width:19px;height:19px;"></i>
+        </a>
+
+        <a href="https://github.com/dileep53matrix" target="_blank" rel="noopener noreferrer" class="icon-box" title="GitHub" aria-label="GitHub">
+          <i data-lucide="github" style="width:19px;height:19px;"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/dileep-choudhary-a01699270/" target="_blank" rel="noopener noreferrer" class="icon-box" title="LinkedIn" aria-label="LinkedIn">
+          <i data-lucide="linkedin" style="width:19px;height:19px;"></i>
+        </a>
+
+        <a href="https://orcid.org/0009-0000-4563-0506" target="_blank" rel="noopener noreferrer" class="icon-box" title="ORCID: 0009-0000-4563-0506" aria-label="ORCID">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
+          </svg>
+        </a>
+
+        <a href="https://x.com/Dileepmatrixx" target="_blank" rel="noopener noreferrer" class="icon-box" title="X / Twitter" aria-label="X / Twitter">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+          </svg>
+        </a>
+
+        <a href="https://medium.com/@dileepchoudhary1008" target="_blank" rel="noopener noreferrer" class="icon-box" title="Medium" aria-label="Medium">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42c1.87 0 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
+          </svg>
+        </a>
+
+        <a href="tel:+918000246368" class="icon-box" title="Phone: +91-8000246368" aria-label="Phone">
+          <i data-lucide="phone" style="width:18px;height:18px;"></i>
+        </a>
+
+        <button id="copy-email-contact" type="button" class="icon-box no-print" title="Copy email address" aria-label="Copy email address">
+          <i data-lucide="copy" style="width:17px;height:17px;"></i>
+        </button>
+      </div>
+
+      <footer>
+        <span>Dileep Choudhary · Bengaluru, India</span>
+        <a href="#main">Back to top</a>
+      </footer>
+    </section>
+
+  </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // PROJECTS — Edit this list directly in code to add or update your projects
+      // =========================================================================
+      const PROJECTS = [
+        {
+          title: 'Express Your Thoughts',
+          stack: 'Firebase · Cloud Firestore · React',
+          description: 'Full-stack knowledge-sharing platform aggregating 100+ global research, hackathon, and innovation opportunities.',
+          liveUrl: 'https://expressyourthoughts.live',
+          liveLabel: 'Live Site',
+          repoUrl: 'https://github.com/dileep53matrix'
+        },
+        {
+          title: 'Hybrid RAG over Research Papers',
+          stack: 'Python · RAG · DPR · BM25',
+          description: 'Domain-specific QA pipeline benchmarking dense (DPR), sparse (BM25), and hybrid retrieval on the Transformer paper.',
+          liveUrl: 'https://doi.org/10.5281/zenodo.22657211',
+          liveLabel: 'Zenodo DOI',
+          repoUrl: 'https://github.com/dileep53matrix'
+        },
+        {
+          title: 'Naviguide — Maritime AI Platform',
+          stack: 'OVH Cloud · Node.js · Real-Time Data',
+          description: 'AI-assisted maritime navigation and live mid-Pacific sailboat tracking infrastructure for a 24-month scientific expedition.',
+          liveUrl: 'https://naviguide.fr',
+          liveLabel: 'naviguide.fr',
+          repoUrl: 'https://github.com/dileep53matrix'
+        },
+        {
+          title: 'AI-Discoverability Web Framework',
+          stack: 'Page Launch · AI Retrieval · Full Stack',
+          description: 'Structured retrieval and optimization framework enabling client sites to surface in ChatGPT, Gemini, and Perplexity.',
+          liveUrl: 'https://pagelaunch.ai',
+          liveLabel: 'pagelaunch.ai',
+          repoUrl: 'https://github.com/dileep53matrix'
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        if (!grid) return;
+        grid.innerHTML = PROJECTS.map(function (p) {
+          const liveLink = p.liveUrl
+            ? '<a href="' + escapeHtml(p.liveUrl) + '" target="_blank" rel="noopener noreferrer" class="sharp-link-btn">' + escapeHtml(p.liveLabel || 'Live Link') + ' ↗</a>'
+            : '';
+          const repoLink = p.repoUrl
+            ? '<a href="' + escapeHtml(p.repoUrl) + '" target="_blank" rel="noopener noreferrer" class="sharp-link-btn secondary">GitHub Repo ↗</a>'
+            : '';
+          return (
+            '<article class="project-card">' +
+              '<div>' +
+                '<h3 class="project-title">' + escapeHtml(p.title) + '</h3>' +
+                '<p class="project-meta">' + escapeHtml(p.stack) + '</p>' +
+                '<p class="project-desc">' + escapeHtml(p.description) + '</p>' +
+              '</div>' +
+              '<div class="project-links no-print">' + liveLink + repoLink + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      renderProjects();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Collapsible 3-line sidebar
+      const drawer = document.getElementById('sidebar-drawer');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      let isOpen = false;
+
+      function setSidebar(open) {
+        isOpen = open;
+        if (drawer) drawer.classList.toggle('open', open);
+        if (backdrop) backdrop.classList.toggle('open', open);
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      if (toggleBtn) toggleBtn.addEventListener('click', function () { setSidebar(!isOpen); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
+      document.querySelectorAll('.sidebar-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () { setSidebar(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) setSidebar(false);
+      });
+
+      // Print CV
+      const printBtn = document.getElementById('print-cv-sidebar');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          setSidebar(false);
+          setTimeout(function () { window.print(); }, 180);
+        });
+      }
+
+      // Toast & clipboard
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label);
+          }).catch(function () { fallbackCopy(text, label); });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label);
+        } catch (e) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      const copyEmailBtn = document.getElementById('copy-email-contact');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          copyText('dileepchoudhary1008@gmail.com', 'Copied: dileepchoudhary1008@gmail.com');
+        });
+      }
+
+      // BibTeX toggle & copy
+      const bibBtn = document.getElementById('toggle-bibtex-btn');
+      const bibPanel = document.getElementById('bibtex-panel');
+      const copyBibBtn = document.getElementById('copy-bibtex-btn');
+      const bibCode = document.getElementById('bibtex-code');
+
+      if (bibBtn && bibPanel) {
+        bibBtn.addEventListener('click', function () {
+          bibPanel.classList.toggle('open');
+        });
+      }
+      if (copyBibBtn && bibCode) {
+        copyBibBtn.addEventListener('click', function () {
+          copyText(bibCode.textContent.trim(), 'BibTeX copied');
+        });
+      }
+
+      // Local photo preview
+      const photoInput = document.getElementById('photo-upload');
+      const previewImg = document.getElementById('avatar-preview-img');
+      const monogram = document.getElementById('avatar-monogram');
+      if (photoInput && previewImg && monogram) {
+        photoInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            previewImg.src = ev.target.result;
+            previewImg.classList.add('visible');
+            monogram.style.display = 'none';
+            showToast('Photo preview loaded');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Universe modal (Canvas preview only; Django uses <a href="/universe/">)
+      const uniBtn = document.getElementById('universe-badge-btn');
+      const uniModal = document.getElementById('universe-modal');
+      const closeUniBtn = document.getElementById('close-universe-modal');
+      if (uniBtn && uniBtn.tagName === 'BUTTON' && uniModal) {
+        uniBtn.addEventListener('click', function () { uniModal.classList.add('open'); });
+      }
+      if (closeUniBtn && uniModal) {
+        closeUniBtn.addEventListener('click', function () { uniModal.classList.remove('open'); });
+      }
+      if (uniModal) {
+        uniModal.addEventListener('click', function (e) {
+          if (e.target === uniModal) uniModal.classList.remove('open');
+        });
+      }
+
+      // Scrollspy for sidebar active link
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.sidebar-nav-link');
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(function (s) { observer.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
